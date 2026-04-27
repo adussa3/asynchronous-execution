@@ -1,0 +1,26 @@
+In production grade applications, we want to run tasks asynchronously and execute tasks in parallel to save time to return a response to the user faster
+
+With LangGraph, it's super easy to run things in parallel out-of-the-box! We don't need packages like async.io or multi-threading
+because LangGraph already handles it for us!
+
+All we need to do is define our nodes and edges so they fan out (have multiple paths) and LangGraph deduces that this is an asynchronous flow
+and executes nodes in parallel!
+
+######################################
+# ASYNC NODES BENEFITS VS CHALLENGES #
+######################################
+
+BENEFITS:
+- Independent calculations that occur simultaneously which saves time and resources and returns the result to the user faster!
+
+CHALLENGES/DRAWBACKS:
+- State Conflict:
+  - Nodes that modify the same state attribute can override the other node's changes which leads to inconsistent and unexpected results
+    and potentially lead to race conditions (a software or hardware flaw where the system's behavior depends on the uncontrollable timing or sequence of events)
+    and data inconsitencies
+  - Also debugging asynchronous functionality is more challenging
+
+BEST PRACTICE:
+- The best practice when using asynchronous execution of nodes is to ISOLATE state updates so that each node execution doesn't affect each other
+- Each nodes whould write to a different attribute in the state to avoid conflicts
+- This helps maintian data integrity and prevents unintended overwrites of state values
